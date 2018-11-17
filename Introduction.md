@@ -1,4 +1,4 @@
-file=pd.read_csv('./data/dataset_news.csv', sep=',')
+`file=pd.read_csv('./data/dataset_news.csv', sep=',')
 newsapi = NewsApiClient(api_key='9fe0d6dd387c40bc8cb5fdec346f0bda')
 news_sources = newsapi.get_sources()
 yesterday = str(date.today()- timedelta(1))
@@ -99,4 +99,5 @@ def get_news_today( source_media):
 app.css.append_css({'external_url': 'https://codepen.io/chriddyp/pen/bWLwgP.css'})
 
 if __name__ == '__main__':
-    app.run_server(debug=False)``
+    app.run_server(debug=False) 
+    `
