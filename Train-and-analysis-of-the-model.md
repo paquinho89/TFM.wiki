@@ -12,5 +12,5 @@ This block creates and analyses the performance of our model. The different step
 - Testing a model with some news text.
 - Natural Language Processing. The main words of each class is represented in different tables. One for each class.
 
-To see a full detailed code and explanations see the [1_News_Classifier.ipynb](https://github.com/paquinho89/TFM/blob/master/1_Classifier.ipynb)
+To see a full detailed code and explanations see the [1_News_Classifier.ipynb](https://github.com/paquinho89/TFM/blob/master/1_Classifier.ipynb) notebook.
 
