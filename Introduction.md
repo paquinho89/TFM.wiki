@@ -3,9 +3,7 @@ newsapi = NewsApiClient(api_key='9fe0d6dd387c40bc8cb5fdec346f0bda')
 news_sources = newsapi.get_sources()
 yesterday = str(date.today()- timedelta(1))
 today = str(date.today())
-
 app = dash.Dash()
-
 app.layout = html.Div(children=[
         html.H1(children='News Classifier', style={'textAlign':'center'}),
     
@@ -24,13 +22,10 @@ app.layout = html.Div(children=[
                 NOTE: The graph takes a while to appear.'''),
                 dcc.Graph(id='bar_graph',style={'overflowY': 'scroll', 'height': 500})
         ])
-
 @app.callback(
     dash.dependencies.Output(component_id='bar_graph', component_property='figure'),
     #[dash.dependencies.Input('button', 'n_clicks')],
     [dash.dependencies.Input('drop-down-media-source', 'value')])
-
-
 def get_news_today( source_media):
     all_articles = newsapi.get_everything(sources= source_media,
                                           from_param= yesterday,
@@ -41,28 +36,20 @@ def get_news_today( source_media):
         #if the value of the ['content']key is a strig, it is putted in a new list (clean_text).
         if type(text['content'])==str:
             clean_text.append(text) 
-    #-------------------------------------        
-    
     le = preprocessing.LabelEncoder()
     le.fit(["business", "science and technology", "entertainment", "health"])
-
     x_axis=[]
-
     corpus_business=''
     corpus_sciencetechnology=''
     corpus_entertainment=''
     corpus_health=''
-    #Entrenamos o noso modelo
-    
     vectorizer = CountVectorizer()
     X = vectorizer.fit_transform(file['TITLE'])
     encoder = LabelEncoder()
     y = encoder.fit_transform(file['CATEGORY'])
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
     nb = MultinomialNB()
-    classifier_model = nb.fit(X_train, y_train)
-        
-    #Predecimos os valores dos textos. Non pode haber ningún None type porque senon a predicción non che da ben.
+    classifier_model = nb.fit(X_train, y_train)   
     for i in range(len(clean_text)):
         prediction = nb.predict(vectorizer.transform([clean_text[i]['content']]))
         x_axis.append(list(le.inverse_transform(prediction)))
