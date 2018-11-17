@@ -1,0 +1,1 @@
+This project englobes the creation of a news classifier as well as some practical cases where different news from media rganizations are calssified usingour model. Moreover, Natural Language Processing tools where applied to the text which will be decribed later.
