@@ -10,6 +10,7 @@ This block creates and analyses the performance of our model. The different step
 - The confussion matrix is created in order to see the number of True Positives, True Negatives, False positives and False nevatives as well as the recall, the precission and the accuracy.
 - Curve ROC.
 - Testing a model with some news text.
-- Natural Language Processing
-* -dfsafdas
+- Natural Language Processing. The main words of each class is represented in different tables. One for each class.
+
+To see a full detailed of the code and explanations see the [1_Classifier.ipynb] (https://github.com/paquinho89/TFM/blob/master/1_Classifier.ipynb)
 
